@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+author="dwayne"
+package="parser"
+
+name="$author/$package"
+elm_version="$(elm --version)"
+packages="$ELM_HOME/$elm_version/packages"
+
+if [ ! -d "$packages/$name" ]; then
+  #
+  # Link the package in ELM_HOME
+  #
+  echo "Linking the package in ELM_HOME..."
+
+  mkdir -p "$packages/$name"
+  ln -s "$PROJECT_ROOT" "$packages/$name/1.1.0"
+
+  ls -al "$packages/$name/1.1.0"
+
+  #
+  # Generate registry.dat
+  #
+  echo "Generating registry.dat..."
+
+  elm2nix registry generate -i dev-registry.json -o "$packages/registry.dat"
+
+  ls -al "$packages/registry.dat"
+
+  echo "You're all set!"
+else
+  echo "The package already exists in ELM_HOME so I'm going to assume you're all set."
+  echo "If you want to start from scratch then remove \"$ELM_HOME\"."
+fi
