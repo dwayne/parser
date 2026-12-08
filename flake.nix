@@ -25,6 +25,7 @@
         packages = [
           elm2nix.packages.${system}.default
           pkgs.elmPackages.elm
+          pkgs.elmPackages.elm-doc-preview
           pkgs.elmPackages.elm-format
           pkgs.elmPackages.elm-json
           pkgs.elmPackages.elm-test
