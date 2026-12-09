@@ -120,7 +120,7 @@ var _Parser_consumeBase16 = F2(function(offset, string)
 var _Parser_findSubString = F5(function(smallString, offset, row, col, bigString)
 {
 	var newOffset = bigString.indexOf(smallString, offset);
-	var target = newOffset < 0 ? bigString.length : newOffset + smallString.length;
+	var target = newOffset < 0 ? bigString.length : newOffset;
 
 	while (offset < target)
 	{

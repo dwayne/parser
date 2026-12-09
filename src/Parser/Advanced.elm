@@ -1318,7 +1318,7 @@ multiComment : Token x -> Token x -> Nestable -> Parser c x ()
 multiComment open close nestable =
   case nestable of
     NotNestable ->
-      ignorer (token open) (chompUntil close)
+      ignorer (ignorer (token open) (chompUntil close)) (token close)
 
     Nestable ->
       nestableComment open close

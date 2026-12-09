@@ -840,13 +840,15 @@ chompWhile =
   A.chompWhile
 
 
-{-| Chomp until you see a certain string. You could define C-style multi-line
-comments like this:
+{-| Chomp until you see a certain string. The string itself is not chomped,
+so you can parse it next. You could define C-style multi-line comments like
+this:
 
     comment : Parser ()
     comment =
       symbol "/*"
         |. chompUntil "*/"
+        |. symbol "*/"
 
 I recommend using [`multiComment`](#multiComment) for this particular scenario
 though. It can be trickier than it looks!
@@ -863,6 +865,9 @@ chomp! You could define single-line comments like this:
     elm =
       symbol "--"
         |. chompUntilEndOr "\n"
+
+Like [`chompUntil`](#chompUntil), the string itself is not chomped, so the
+`"\n"` is left for whatever parser comes next.
 
 A file may end with a single-line comment, so the file can end before you see
 a newline. Tricky!
@@ -1227,6 +1232,7 @@ in C-style syntax are `NotNestable`, meaning they can be implemented like this:
     js =
       symbol "/*"
         |. chompUntil "*/"
+        |. symbol "*/"
 
 In fact, `multiComment "/*" "*/" NotNestable` *is* implemented like that! It is
 very simple, but it does not allow you to nest comments like this:
