@@ -1259,10 +1259,6 @@ sequenceEnd ender ws parseItem sep trailing =
 
 sequenceEndForbidden : Parser c x () -> Parser c x () -> Parser c x a -> Parser c x () -> List a -> Parser c x (Step (List a) (List a))
 sequenceEndForbidden ender ws parseItem sep revItems =
-  let
-    chompRest item =
-      sequenceEndForbidden ender ws parseItem sep (item :: revItems)
-  in
   skip ws <|
     oneOf
       [ skip sep <| skip ws <| map (\item -> Loop (item :: revItems)) parseItem
