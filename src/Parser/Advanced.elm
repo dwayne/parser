@@ -707,7 +707,7 @@ finalizeFloat invalid expecting intSettings floatSettings intPair s =
   else
     case floatSettings of
       Err x ->
-        Bad True (fromState s invalid)
+        Bad True (fromState s x)
 
       Ok toValue ->
         case String.toFloat (String.slice s.offset floatOffset s.src) of
