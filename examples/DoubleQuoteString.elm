@@ -1,4 +1,5 @@
-import Browser
+module DoubleQuoteString exposing (main)
+
 import Char
 import Html
 import Parser exposing (..)
@@ -10,7 +11,7 @@ import Parser exposing (..)
 
 main =
   Html.text <| Debug.toString <|
-    run string "\"hello\""
+    run string "\"Say \\\"hi\\\" \\u{1F600}\\n\""
 
 
 
@@ -33,6 +34,8 @@ stringHelp revChunks =
             [ map (\_ -> "\n") (token "n")
             , map (\_ -> "\t") (token "t")
             , map (\_ -> "\r") (token "r")
+            , map (\_ -> "\"") (token "\"")
+            , map (\_ -> "\\") (token "\\")
             , succeed String.fromChar
                 |. token "u{"
                 |= unicode
@@ -67,7 +70,7 @@ codeToChar str =
     length = String.length str
     code = String.foldl addHex 0 str
   in
-  if 4 <= length && length <= 6 then
+  if length < 4 || length > 6 then
     problem "code point must have between 4 and 6 digits"
   else if 0 <= code && code <= 0x10FFFF then
     succeed (Char.fromCode code)
