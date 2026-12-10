@@ -287,7 +287,11 @@ That means we will want to define our parser in terms of itself:
 **Notice that `boolean` uses `boolean` in its definition!** In Elm, you can
 only define a value in terms of itself if it is behind a function call. So
 `lazy` helps us define these self-referential parsers. (`andThen` can be used
-for this as well!)
+for this as well!) Note that `lazy (always boolean)` will not work. Elm
+evaluates the arguments of `always` right away, so `boolean` would be called
+before `lazy` can delay it. Check out the [hints for bad
+recursion](https://elm-lang.org/0.19.1/bad-recursion#tricky-recursion) to
+learn more!
 -}
 lazy : (() -> Parser a) -> Parser a
 lazy =
