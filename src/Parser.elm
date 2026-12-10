@@ -397,20 +397,22 @@ map =
 also can degrade performance and error message quality.
 
 Read [this document](https://github.com/elm/parser/blob/master/semantics.md)
-to learn how `oneOf`, `backtrackable`, and `commit` work and interact with
-each other. It is subtle and important!
+to learn how `oneOf` and `backtrackable` work and interact with each other. It
+is subtle and important!
 -}
 backtrackable : Parser a -> Parser a
 backtrackable =
   A.backtrackable
 
 
-{-| `commit` is almost always paired with `backtrackable` in some way, and it
-is tricky to use well.
+{-| `commit` succeeds with the given value without chomping any characters,
+but it counts as progress, so if a later parser in the same `oneOf` branch
+fails, `oneOf` will not try the remaining alternatives. It is almost always
+paired with `backtrackable` in some way, and it is tricky to use well.
 
 Read [this document](https://github.com/elm/parser/blob/master/semantics.md)
-to learn how `oneOf`, `backtrackable`, and `commit` work and interact with
-each other. It is subtle and important!
+to learn how `oneOf` and `backtrackable` work and interact with each other. It
+is subtle and important!
 -}
 commit : a -> Parser a
 commit =
